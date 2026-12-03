@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rung Rush — a word-ladder race</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">RUNG RUSH <span class="tagline">a word-ladder race</span></div>
+  <div class="stats">
+    <div class="stat">SCORE <b id="score-value">0</b></div>
+    <div class="stat">ROUND <b id="round-value">— / 5</b></div>
+    <div class="stat">STREAK <b id="streak-value">×1</b></div>
+  </div>
+</header>
+
+<main>
+  <!-- How to play: the first thing a player sees, and the cover shot. -->
+  <section id="screen-howto" class="screen">
+    <h1>RUNG RUSH</h1>
+    <p class="subtitle">Climb from one word to another — one letter at a time.</p>
+    <div class="howto-grid">
+      <div class="howto-card">
+        <h2>1 · Pick a letter</h2>
+        <p>Click a tile of the word, or use <b>←</b> <b>→</b>. The tile you pick is the one you change.</p>
+      </div>
+      <div class="howto-card">
+        <h2>2 · Type a new letter</h2>
+        <p>Every step must be a real word. COLD → CORD → WORD → WARD → WARM. Wrong words cost your streak.</p>
+      </div>
+      <div class="howto-card gold-card">
+        <h2>3 · Chase the golden letter</h2>
+        <p>Each round hides a <b class="gold-text">golden letter</b>. Any rung that uses it pays <b>double</b>. Rare letters pay more, and a streak multiplies everything up to ×3.</p>
+      </div>
+      <div class="howto-card">
+        <h2>4 · Beat the clock</h2>
+        <p>5 rounds, 90 seconds each. Reach the target word before time runs out — seconds left turn into bonus points. <b>H</b> hints, <b>Backspace</b> steps back.</p>
+      </div>
+    </div>
+    <button id="start-button" class="big-button">Start climbing</button>
+    <p class="fineprint">No install, no network — just words. Built for make.fun.</p>
+  </section>
+
+  <!-- The game itself. -->
+  <section id="screen-play" class="screen hidden">
+    <div class="board">
+      <div class="endpoints">
+        <div class="endpoint">
+          <label>FROM</label>
+          <div id="start-word" class="word"></div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="endpoint">
+          <label>TO <span class="gold-note">★ golden letter <b id="golden-value">?</b> pays double</span></label>
+          <div id="target-word" class="word"></div>
+        </div>
+      </div>
+
+      <div class="timer-row">
+        <span id="timer-value">1:30</span>
+        <div class="timer-track"><div id="timer-bar"></div></div>
+        <span>ROUND SCORE <b id="round-score">0</b></span>
+        <span id="last-gain" class="last-gain"></span>
+      </div>
+
+      <div id="current-word" class="word current" title="Click a tile, then type a letter"></div>
+      <p class="hint-line">Click a tile, then type a letter — or use ← → and type.</p>
+
+      <div class="actions">
+        <button id="hint-button" class="button">Hint <span id="hint-cost">−50</span></button>
+        <button id="undo-button" class="button">Step back</button>
+      </div>
+
+      <p id="message" class="message message-info"></p>
+
+      <div class="ladder-panel">
+        <h3>Your ladder</h3>
+        <div id="ladder-list" class="ladder-list"></div>
+      </div>
+    </div>
+    <div class="legend">
+      <h3>What letters pay</h3>
+      <div id="letter-values" class="value-chips"></div>
+    </div>
+  </section>
+
+  <!-- End of one round. -->
+  <section id="screen-round" class="screen hidden">
+    <h1 id="round-title">Round over</h1>
+    <p id="round-detail" class="subtitle"></p>
+    <button id="next-button" class="big-button">Next round</button>
+  </section>
+
+  <!-- End of the game. -->
+  <section id="screen-over" class="screen hidden">
+    <h1>Game over</h1>
+    <p class="subtitle">Your final score</p>
+    <div id="final-score" class="final-score">0</div>
+    <p id="final-detail" class="subtitle"></p>
+    <div class="ladder-panel">
+      <h3>Every ladder</h3>
+      <div id="final-rounds" class="ladder-list"></div>
+    </div>
+    <button id="again-button" class="big-button">Play again</button>
+  </section>
+</main>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
